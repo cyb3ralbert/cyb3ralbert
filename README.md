@@ -1,77 +1,50 @@
-# cyb3ralbert
+# Hi, I’m Gene.
 
-Engineer. Linux, Kubernetes, Go, Python.
+I build software, review open-source code, and make music as Acidkit. I work mostly with Linux, Kubernetes, Go, and Python.
 
-Most of what's here shares one property: **self-custody**. Whatever unlocks a thing stays
-with the person the thing belongs to — not in a vendor's database, not in a CI secret, not
-in a config file sitting next to the data it protects.
+I care about **self-custody**. I build tools that let people keep control of their own keys and infrastructure.
 
----
+[▶ Breaking a Bad Code on SoundCloud](https://soundcloud.com/acidkit-25/breaking-a-bad-code)
 
-## Currently
+Some of my tracks sound like what it feels like to write code.
 
-**Bitcoin Core** — small patches, and commits signed by a hardware device rather than by a
-key on disk. [Pull requests](https://github.com/bitcoin/bitcoin/pulls?q=author%3Acyb3ralbert).
+## Open-source contributions
 
-**Kubernetes The Hard Way**, starting one step before the tutorial does. It opens by asking
-for four Debian 12 machines and never says where they come from —
-[chapter-zero](https://github.com/cyb3ralbert/chapter-zero) is that step: libvirt/KVM
-cloud-image VMs and cloud-init profiles on a host you already have, instead of four rented
-instances.
+I contribute small patches to Bitcoin Core and sign my commits with a hardware device. [My Bitcoin Core pull requests](https://github.com/bitcoin/bitcoin/pulls?q=author%3Acyb3ralbert).
 
----
+### Selected Bitcoin Core reviews
 
-## Self-custody, concretely
+- [#36962 · Wallet fee bumping](https://github.com/bitcoin/bitcoin/pull/36962#issuecomment-7187720352) — suggested extending the regression test to cover `psbtbumpfee`. That coverage landed in the merged PR.
+- [#36105 · Windows command wrapper](https://github.com/bitcoin/bitcoin/pull/36105#issuecomment-5930586612) — recommended dropping a workaround for a retired Windows runtime and verified the revised patch on Linux and Windows.
+- [#36909 · Witness stack benchmarks](https://github.com/bitcoin/bitcoin/pull/36909#issuecomment-7479669793) — sampled 32 Bitcoin mainnet blocks. In that sample, 86% of non-empty witness stacks held just one or two items, putting the benchmark in context.
 
-- [trezor-totp](https://github.com/cyb3ralbert/trezor-totp) — TOTP secrets encrypted at
-  rest. The AES key is derived on the Trezor from a fixed BIP32 node and never leaves it;
-  only ciphertext is on disk.
-- [trezor-gpg-recovery](https://github.com/cyb3ralbert/trezor-gpg-recovery) — rebuild a
-  Trezor-backed GPG identity from the seed phrase alone, in software, so you can confirm
-  the fingerprint reproduces while you still have the device (SLIP-0010). Related:
-  [romanz/trezor-agent#335](https://github.com/romanz/trezor-agent/issues/335).
-- [git-crypt + Trezor](https://kramgasse.com/git-crypt-trezor/) — the repository's
-  encryption key is unwrapped by the device on demand and never written to disk.
-- [hiddenjump](https://github.com/cyb3ralbert/hiddenjump) — reach a machine behind CGNAT
-  over an SSH tunnel you run yourself, rather than a third-party remote-access service.
+### Post-quantum research
 
-The same question turns up away from hardware: which tools an MCP server hands an agent in
-`tools/list`, and how to make it hand over fewer.
+I’m studying what it would take to make Litecoin more resilient to quantum attacks. For [Litecoin Core #1179](https://github.com/litecoin-project/litecoin/pull/1179#issuecomment-7725140344), I benchmarked Schnorr, ML-DSA-44, and a hybrid of the two on regtest. In the same transaction setup, the hybrid took 1,097 vB, compared with 154 vB for Schnorr alone.
 
-- [chigwell/telegram-mcp#168](https://github.com/chigwell/telegram-mcp/pull/168) —
-  `read-only+<tool>,<tool>`: a read-only baseline plus write tools granted by name *(merged)*
-- [Flux159/mcp-server-kubernetes#356](https://github.com/Flux159/mcp-server-kubernetes/pull/356) —
-  unknown names in `ALLOWED_TOOLS` fail at startup instead of silently *(merged)*
-- [redis/mcp-redis#161](https://github.com/redis/mcp-redis/pull/161) —
-  `MCP_REDIS_ALLOWED_TOOLS`, for a server with no tool-level control *(open)*
+## Selected projects
 
----
+- [chapter-zero](https://github.com/cyb3ralbert/chapter-zero) — provision the four Debian machines for Kubernetes The Hard Way on a host you already have, using KVM and cloud-init.
+- [trezor-totp](https://github.com/cyb3ralbert/trezor-totp) — encrypt TOTP secrets with a key derived on the Trezor. Only ciphertext is stored on disk.
+- [trezor-gpg-recovery](https://github.com/cyb3ralbert/trezor-gpg-recovery) — recover a Trezor-backed GPG identity from its seed phrase and verify that it produces the same fingerprint. See also [trezor-agent #335](https://github.com/romanz/trezor-agent/issues/335).
+- [git-crypt + Trezor](https://kramgasse.com/git-crypt-trezor/) — unwrap a repository’s encryption key with the device on demand and keep the unwrapped key off disk.
+- [hiddenjump](https://github.com/cyb3ralbert/hiddenjump) — reach a machine behind CGNAT through an SSH tunnel you run yourself.
+- **MCP tool permissions** — grant individual write tools in [Telegram MCP](https://github.com/chigwell/telegram-mcp/pull/168), reject unknown tool names at startup in [Kubernetes MCP](https://github.com/Flux159/mcp-server-kubernetes/pull/356), and propose a tool allowlist for [Redis MCP](https://github.com/redis/mcp-redis/pull/161).
 
 ## Write-ups
 
-- [Kubernetes The Hard Way starts at lab 01. This is chapter zero.](https://kramgasse.com/chapter-zero/) —
-  five ways a cloud image refuses to boot on a local hypervisor, and what the thirteen labs
-  actually need in RAM.
-- [What MCP servers actually expose](https://kramgasse.com/mcp-tool-exposure/) —
-  six codebases read line by line, with a file and line for every claim. Corrections
-  welcome; the documentation-based survey that preceded it was wrong in both directions.
+- [Kubernetes The Hard Way starts at lab 01. This is chapter zero.](https://kramgasse.com/chapter-zero/)
+- [What MCP servers actually expose](https://kramgasse.com/mcp-tool-exposure/)
 - [Recovering a Trezor GPG identity from a seed phrase](https://kramgasse.com/trezor-gpg-recovery/)
 - [Trezor as a TOTP vault](https://kramgasse.com/trezor-totp/)
 - [git-crypt + Trezor](https://kramgasse.com/git-crypt-trezor/)
 
----
-
 ## Support
 
-All of the above is unpaid. Bitcoin on-chain, if it was worth something to you:
+This work is freely available. Issues and corrections are welcome. If you’d like to support it, here’s my [Bitcoin donation page](https://kramgasse.com/donate/) and on-chain address.
 
-```
+```text
 bc1qsjxlel37xp7yjmgwkhkk3k4kntmff6gyznwxhp
 ```
 
-Mainnet, native SegWit (P2WPKH). Nothing is gated behind it and nothing will be — an issue
-or a correction still counts for more. Details: [kramgasse.com/donate](https://kramgasse.com/donate/).
-
----
-
-[site](https://kramgasse.com) · [telegram](https://t.me/cyb3ralbert) · [email](mailto:cyberalbert@protonmail.ch)
+[Site](https://kramgasse.com) · [Telegram](https://t.me/cyb3ralbert) · [Email](mailto:cyberalbert@protonmail.ch)
