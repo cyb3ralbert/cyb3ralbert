@@ -4,19 +4,20 @@ I build software, review open-source code, and make music as Acidkit. I work mos
 
 I care about **self-custody**. I build tools that let people keep control of their own keys and infrastructure.
 
-[▶ Breaking a Bad Code on SoundCloud](https://soundcloud.com/acidkit-25/breaking-a-bad-code)
-
-Some of my tracks sound like what it feels like to write code.
-
 ## Open-source contributions
 
 I contribute small patches to Bitcoin Core and sign my commits with a hardware device. [My Bitcoin Core pull requests](https://github.com/bitcoin/bitcoin/pulls?q=author%3Acyb3ralbert).
 
-### Selected Bitcoin Core reviews
+### Reviews that changed a patch
 
-- [#36962 · Wallet fee bumping](https://github.com/bitcoin/bitcoin/pull/36962#issuecomment-7187720352) — suggested extending the regression test to cover `psbtbumpfee`. That coverage landed in the merged PR.
-- [#36105 · Windows command wrapper](https://github.com/bitcoin/bitcoin/pull/36105#issuecomment-5930586612) — recommended dropping a workaround for a retired Windows runtime and verified the revised patch on Linux and Windows.
-- [#36909 · Witness stack benchmarks](https://github.com/bitcoin/bitcoin/pull/36909#issuecomment-7479669793) — sampled 32 Bitcoin mainnet blocks. In that sample, 86% of non-empty witness stacks held just one or two items, putting the benchmark in context.
+- **Wallet fee bumping (#36962).** I asked for regression coverage of `psbtbumpfee`. The author added it, and the coverage landed in the merged PR. [Review comment](https://github.com/bitcoin/bitcoin/pull/36962#issuecomment-7187720352) · [Author’s reply](https://github.com/bitcoin/bitcoin/pull/36962#issuecomment-7188721087)
+- **ASMap grouping (#37004).** I proposed a direct test that IPv4 and IPv6 addresses in the same autonomous system are grouped together. The author added the test to the PR. [Review comment](https://github.com/bitcoin/bitcoin/pull/37004#issuecomment-7804783794) · [Author’s reply](https://github.com/bitcoin/bitcoin/pull/37004#issuecomment-7846661510)
+- **Windows command wrapper (#36105).** I recommended dropping a workaround for the retired MSVCRT runtime and keeping the error-reporting fix. The author made that change, and I tested the revised patch on Linux and Windows. [Review comment](https://github.com/bitcoin/bitcoin/pull/36105#issuecomment-5714437254) · [Author’s reply](https://github.com/bitcoin/bitcoin/pull/36105#pullrequestreview-5296577726) · [Tested revision](https://github.com/bitcoin/bitcoin/pull/36105#issuecomment-5930586612)
+- **Installation layout tests (#36106).** I found a regression that prevented a wrapper test from running under Valgrind. The author fixed it in the PR, and I verified the revised test under Valgrind. [Review comment](https://github.com/bitcoin/bitcoin/pull/36106#issuecomment-5617007631) · [Author’s reply](https://github.com/bitcoin/bitcoin/pull/36106#issuecomment-5621320562) · [Tested revision](https://github.com/bitcoin/bitcoin/pull/36106#issuecomment-5925867208)
+
+### Benchmarking
+
+- **Witness stack benchmarks (#36909).** I sampled 32 Bitcoin mainnet blocks. In that sample, 86% of non-empty witness stacks held one or two items. [Review comment](https://github.com/bitcoin/bitcoin/pull/36909#issuecomment-7479669793)
 
 ### Post-quantum research
 
@@ -38,6 +39,12 @@ I’m studying what it would take to make Litecoin more resilient to quantum att
 - [Recovering a Trezor GPG identity from a seed phrase](https://kramgasse.com/trezor-gpg-recovery/)
 - [Trezor as a TOTP vault](https://kramgasse.com/trezor-totp/)
 - [git-crypt + Trezor](https://kramgasse.com/git-crypt-trezor/)
+
+## Music
+
+[▶ Breaking a Bad Code on SoundCloud](https://soundcloud.com/acidkit-25/breaking-a-bad-code)
+
+Some of my tracks sound like what it feels like to write code.
 
 ## Support
 
